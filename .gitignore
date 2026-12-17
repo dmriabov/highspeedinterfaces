@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/
+.venv/
+.DS_Store
+*.aedtresults/
+*.aedt.lock

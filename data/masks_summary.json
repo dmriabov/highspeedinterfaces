@@ -1,0 +1,1994 @@
+[
+ {
+  "family": "PCIe",
+  "key": "PCIe3",
+  "name": "PCI Express Gen3",
+  "rate": "8 GT/s",
+  "modulation": "NRZ 128b/130b",
+  "f_nyq_GHz": 4.0,
+  "spec": "PCIe Base 3.0 (2010); latest family revision — PCIe 7.0 (June 2025)",
+  "year": 2010,
+  "link": "https://pcisig.com/specifications",
+  "z_diff": "85 Ω ±10% (CEM: 85 Ω), 100 Ω acceptable",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 23.5,
+    "grade": "A",
+    "note": "bump-to-bump / pad-to-pad, full budget"
+   },
+   {
+    "variant": "package",
+    "il_nyq_dB": 3.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "system_board",
+    "il_nyq_dB": 13.0,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "connector",
+    "il_nyq_dB": 0.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "aic",
+    "il_nyq_dB": 6.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 21.15,
+    "grade": "C",
+    "note": "−10% margin for T/RH (Tek: ±10% IL variation)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Tx/Rx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     4.0
+    ],
+    "note": "verify against the Base spec Tx/Rx RL table for your data rate"
+   }
+  ],
+  "eye": [
+   {
+    "name": "Rx after ref. CTLE/DFE",
+    "shape": "diamond",
+    "ew_ui": 0.3,
+    "eh_mv": 25,
+    "ber": "1e-12",
+    "ref_point": "Rx die (post-EQ, SigTest/SeaSim)",
+    "grade": "A",
+    "note": "",
+    "vertices": [
+     [
+      -0.15,
+      0
+     ],
+     [
+      0,
+      12.5
+     ],
+     [
+      0.15,
+      0
+     ],
+     [
+      0,
+      -12.5
+     ],
+     [
+      -0.15,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Impedance: 85 Ω ±10% (CEM: 85 Ω), 100 Ω acceptable",
+   "Intra-pair skew: ≤ 5 mil",
+   "Lane-to-lane skew: not critical (lane deskew), keep ≤ 1–2 inch",
+   "TX AC caps: 176–265 nF (Gen3–Gen5), 0201/01005, symmetric, near TX or connector",
+   "Pair spacing: ≥ 3–4W (TX↔RX ≥ 5W or different layers), NEXT/FEXT ≤ −40/−35 dB at Nyquist",
+   "Material: Gen3–4 mid-loss (Df≈0.008–0.012), Gen5 low-loss (Megtron 6 / Tachyon 100G), Gen6 ultra-low-loss (M7N/M8)",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)",
+   "Retimer/redriver if computed IL > budget or COM/SeaSim EH < mask",
+   "Verification: SeaSim/Phoenix (PCI-SIG) or IBIS-AMI in SystemSI/ADS/HyperLynx, statistical eye at BER 1e-12 (Gen6: FBER 1e-6)"
+  ],
+  "sources": [
+   "https://www.ti.com/lit/an/snla426/snla426.pdf",
+   "https://www.tek.com/en/documents/whitepaper/pcie-6-phy-validation",
+   "https://www.asteralabs.com/insights/pci-express-5-0-architecture-channel-insertion-loss-budget/"
+  ]
+ },
+ {
+  "family": "PCIe",
+  "key": "PCIe4",
+  "name": "PCI Express Gen4",
+  "rate": "16 GT/s",
+  "modulation": "NRZ 128b/130b",
+  "f_nyq_GHz": 8.0,
+  "spec": "PCIe Base 4.0 (2017); latest family revision — PCIe 7.0 (June 2025)",
+  "year": 2017,
+  "link": "https://pcisig.com/specifications",
+  "z_diff": "85 Ω ±10%",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 28.0,
+    "grade": "A",
+    "note": "bump-to-bump / pad-to-pad, full budget"
+   },
+   {
+    "variant": "package",
+    "il_nyq_dB": 5.0,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "system_board",
+    "il_nyq_dB": 14.0,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "connector",
+    "il_nyq_dB": 0.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "aic",
+    "il_nyq_dB": 8.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 25.2,
+    "grade": "C",
+    "note": "−10% margin for T/RH (Tek: ±10% IL variation)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Tx/Rx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     8.0
+    ],
+    "note": "verify against the Base spec Tx/Rx RL table for your data rate"
+   }
+  ],
+  "eye": [
+   {
+    "name": "Rx after ref. CTLE/DFE",
+    "shape": "diamond",
+    "ew_ui": 0.3,
+    "eh_mv": 15,
+    "ber": "1e-12",
+    "ref_point": "Rx die (post-EQ)",
+    "grade": "A",
+    "note": "",
+    "vertices": [
+     [
+      -0.15,
+      0
+     ],
+     [
+      0,
+      7.5
+     ],
+     [
+      0.15,
+      0
+     ],
+     [
+      0,
+      -7.5
+     ],
+     [
+      -0.15,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Impedance: 85 Ω ±10%",
+   "Intra-pair skew: ≤ 5 mil",
+   "Lane-to-lane skew: not critical (lane deskew), keep ≤ 1–2 inch",
+   "TX AC caps: 176–265 nF (Gen3–Gen5), 0201/01005, symmetric, near TX or connector",
+   "Pair spacing: ≥ 3–4W (TX↔RX ≥ 5W or different layers), NEXT/FEXT ≤ −40/−35 dB at Nyquist",
+   "Material: Gen3–4 mid-loss (Df≈0.008–0.012), Gen5 low-loss (Megtron 6 / Tachyon 100G), Gen6 ultra-low-loss (M7N/M8)",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)",
+   "Retimer/redriver if computed IL > budget or COM/SeaSim EH < mask",
+   "Verification: SeaSim/Phoenix (PCI-SIG) or IBIS-AMI in SystemSI/ADS/HyperLynx, statistical eye at BER 1e-12 (Gen6: FBER 1e-6)"
+  ],
+  "sources": [
+   "https://www.ti.com/lit/an/snla426/snla426.pdf",
+   "https://www.tek.com/en/documents/whitepaper/pcie-6-phy-validation",
+   "https://www.asteralabs.com/insights/pci-express-5-0-architecture-channel-insertion-loss-budget/"
+  ]
+ },
+ {
+  "family": "PCIe",
+  "key": "PCIe5",
+  "name": "PCI Express Gen5",
+  "rate": "32 GT/s",
+  "modulation": "NRZ 128b/130b, precoding",
+  "f_nyq_GHz": 16.0,
+  "spec": "PCIe Base 5.0 (2019); CEM 5.0; latest family revision — PCIe 7.0 (June 2025)",
+  "year": 2019,
+  "link": "https://pcisig.com/specifications",
+  "z_diff": "85 Ω ±10% (±7% recommended)",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 36.0,
+    "grade": "A",
+    "note": "bump-to-bump / pad-to-pad, full budget"
+   },
+   {
+    "variant": "package",
+    "il_nyq_dB": 9.0,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "system_board",
+    "il_nyq_dB": 16.0,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "connector",
+    "il_nyq_dB": 1.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "aic",
+    "il_nyq_dB": 9.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 32.4,
+    "grade": "C",
+    "note": "−10% margin for T/RH (Tek: ±10% IL variation)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Tx/Rx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     16.0
+    ],
+    "note": "verify against the Base spec Tx/Rx RL table for your data rate"
+   }
+  ],
+  "eye": [
+   {
+    "name": "Rx after ref. CTLE/DFE",
+    "shape": "diamond",
+    "ew_ui": 0.3,
+    "eh_mv": 15,
+    "ber": "1e-12",
+    "ref_point": "Rx die (post-EQ)",
+    "grade": "A",
+    "note": "",
+    "vertices": [
+     [
+      -0.15,
+      0
+     ],
+     [
+      0,
+      7.5
+     ],
+     [
+      0.15,
+      0
+     ],
+     [
+      0,
+      -7.5
+     ],
+     [
+      -0.15,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Impedance: 85 Ω ±10% (±7% recommended)",
+   "Intra-pair skew: ≤ 5 mil (≈ 1 ps) static, compensate near the source of mismatch",
+   "Lane-to-lane skew: not critical (lane deskew), keep ≤ 1–2 inch",
+   "TX AC caps: 176–265 nF (Gen3–Gen5), 0201/01005, symmetric, near TX or connector",
+   "Pair spacing: ≥ 3–4W (TX↔RX ≥ 5W or different layers), NEXT/FEXT ≤ −40/−35 dB at Nyquist",
+   "Material: Gen3–4 mid-loss (Df≈0.008–0.012), Gen5 low-loss (Megtron 6 / Tachyon 100G), Gen6 ultra-low-loss (M7N/M8)",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)",
+   "Retimer/redriver if computed IL > budget or COM/SeaSim EH < mask",
+   "Verification: SeaSim/Phoenix (PCI-SIG) or IBIS-AMI in SystemSI/ADS/HyperLynx, statistical eye at BER 1e-12 (Gen6: FBER 1e-6)"
+  ],
+  "sources": [
+   "https://www.ti.com/lit/an/snla426/snla426.pdf",
+   "https://www.tek.com/en/documents/whitepaper/pcie-6-phy-validation",
+   "https://www.asteralabs.com/insights/pci-express-5-0-architecture-channel-insertion-loss-budget/"
+  ]
+ },
+ {
+  "family": "PCIe",
+  "key": "PCIe6",
+  "name": "PCI Express Gen6",
+  "rate": "64 GT/s",
+  "modulation": "PAM4 + FLIT/FEC",
+  "f_nyq_GHz": 16.0,
+  "spec": "PCIe Base 6.0 (2022), 6.0.1; CEM 6.0; latest family revision — PCIe 7.0 (June 2025)",
+  "year": 2022,
+  "link": "https://pcisig.com/specifications",
+  "z_diff": "85 Ω ±7–10%",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 32.0,
+    "grade": "A",
+    "note": "bump-to-bump / pad-to-pad, full budget"
+   },
+   {
+    "variant": "root_complex_side",
+    "il_nyq_dB": 23.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "system_board",
+    "il_nyq_dB": 15.7,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "non_rc_side_aic",
+    "il_nyq_dB": 8.5,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "ep_package",
+    "il_nyq_dB": 4.6,
+    "grade": "A",
+    "note": "budget allocation (typical platform + CEM AIC)"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 28.8,
+    "grade": "C",
+    "note": "−10% margin for T/RH (Tek: ±10% IL variation)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Tx/Rx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     16.0
+    ],
+    "note": "verify against the Base spec Tx/Rx RL table for your data rate"
+   }
+  ],
+  "eye": [
+   {
+    "name": "Rx PAM4 per eye (x3)",
+    "shape": "pam4-diamond",
+    "ew_ui": 0.1,
+    "eh_mv": 6,
+    "ber": "1e-6 FBER",
+    "ref_point": "Rx die (post-EQ, 16-tap DFE)",
+    "grade": "A",
+    "note": "EW 3.125 ps = 0.1 UI, EH 6 mV per eye (top eye in tests)",
+    "vertices": [
+     [
+      -0.05,
+      0
+     ],
+     [
+      0,
+      3.0
+     ],
+     [
+      0.05,
+      0
+     ],
+     [
+      0,
+      -3.0
+     ],
+     [
+      -0.05,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Impedance: 85 Ω ±7–10%",
+   "Intra-pair skew: ≤ 5 mil (≈ 1 ps) static, compensate near the source of mismatch",
+   "Lane-to-lane skew: not critical (lane deskew), keep ≤ 1–2 inch",
+   "TX AC caps: 176–265 nF (Gen3–Gen5), 0201/01005, symmetric, near TX or connector",
+   "Pair spacing: ≥ 3–4W (TX↔RX ≥ 5W or different layers), NEXT/FEXT ≤ −40/−35 dB at Nyquist",
+   "Material: Gen3–4 mid-loss (Df≈0.008–0.012), Gen5 low-loss (Megtron 6 / Tachyon 100G), Gen6 ultra-low-loss (M7N/M8)",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)",
+   "Retimer/redriver if computed IL > budget or COM/SeaSim EH < mask",
+   "Verification: SeaSim/Phoenix (PCI-SIG) or IBIS-AMI in SystemSI/ADS/HyperLynx, statistical eye at BER 1e-12 (Gen6: FBER 1e-6)"
+  ],
+  "sources": [
+   "https://www.ti.com/lit/an/snla426/snla426.pdf",
+   "https://www.tek.com/en/documents/whitepaper/pcie-6-phy-validation",
+   "https://www.asteralabs.com/insights/pci-express-5-0-architecture-channel-insertion-loss-budget/"
+  ]
+ },
+ {
+  "family": "PCIe",
+  "key": "PCIe7",
+  "name": "PCI Express Gen7",
+  "rate": "128 GT/s",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 32.0,
+  "spec": "PCIe Base 7.0 v1.0 (June 2025)",
+  "year": 2025,
+  "link": "https://pcisig.com/specifications",
+  "z_diff": "85 Ω ±7%",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "budget is in the member-only spec; mask not built — fill from Base 7.0 §8"
+   }
+  ],
+  "rl": [],
+  "eye": [
+   {
+    "name": "Rx PAM4",
+    "shape": "pam4-diamond",
+    "ew_ui": null,
+    "eh_mv": null,
+    "ber": "FBER",
+    "ref_point": "Rx die",
+    "grade": "C",
+    "note": "fill from Base 7.0",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "Ultra-low-loss (Df ≤ 0.0015), HVLP/HVLP4 copper, back-drill ≤ 6–8 mil, optics/cable (CopprLink) for long reach"
+  ],
+  "sources": [
+   "https://www.businesswire.com/news/home/20250611299049/en"
+  ]
+ },
+ {
+  "family": "USB",
+  "key": "USB3_Gen2",
+  "name": "USB 3.2 Gen 2 (SuperSpeed+ 10 Gb/s)",
+  "rate": "10 Gb/s",
+  "modulation": "NRZ 128b/132b",
+  "f_nyq_GHz": 5.0,
+  "spec": "USB 3.2 Rev 1.1 (2022)",
+  "year": 2022,
+  "link": "https://www.usb.org/document-library/usb-32-revision-11-june-2022",
+  "z_diff": "90 Ω ±10%",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 23.0,
+    "grade": "A",
+    "note": "host 8.5 + cable 6 + device 8.5 @5 GHz"
+   },
+   {
+    "variant": "host",
+    "il_nyq_dB": 8.5,
+    "grade": "A",
+    "note": "die → receptacle, incl. package and AC cap"
+   },
+   {
+    "variant": "cable",
+    "il_nyq_dB": 6.0,
+    "grade": "A",
+    "note": "mated cable assembly"
+   },
+   {
+    "variant": "device",
+    "il_nyq_dB": 8.5,
+    "grade": "A",
+    "note": "receptacle → die"
+   },
+   {
+    "variant": "host_design_target",
+    "il_nyq_dB": 7.5,
+    "grade": "C",
+    "note": "≈1 dB margin for redriver/ESD"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Rx/Tx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     5.0
+    ],
+    "note": "verify against USB 3.2 §6"
+   }
+  ],
+  "eye": [
+   {
+    "name": "TP1 far-end, ref CTLE",
+    "shape": "diamond",
+    "ew_ui": 0.48,
+    "eh_mv": 70,
+    "ber": "1e-12",
+    "ref_point": "TP1 after compliance channel + ref CTLE",
+    "grade": "A",
+    "note": "EW 48 ps, EH 70 mV",
+    "vertices": [
+     [
+      -0.24,
+      0
+     ],
+     [
+      0,
+      35.0
+     ],
+     [
+      0.24,
+      0
+     ],
+     [
+      0,
+      -35.0
+     ],
+     [
+      -0.24,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Impedance 90 Ω ±10% (85 Ω acceptable)",
+   "Intra-pair skew ≤ 5 mil (≈ 0.7 ps)",
+   "TX AC cap: 75–265 nF (typically 220 nF 0201)",
+   "ESD: ≤ 0.3 pF, on-line without stubs (flow-through)",
+   "Type-C: antipad compensation under connector pins, A/B orientation symmetry, mux/redriver close to the connector",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)"
+  ],
+  "sources": [
+   "https://www.synopsys.com/blogs/chip-design/usb3-2-cable-length-water-delivery.html"
+  ]
+ },
+ {
+  "family": "USB",
+  "key": "USB3_Gen1",
+  "name": "USB 3.2 Gen 1 (5 Gb/s)",
+  "rate": "5 Gb/s",
+  "modulation": "NRZ 8b/10b",
+  "f_nyq_GHz": 2.5,
+  "spec": "USB 3.2 Rev 1.1 (2022)",
+  "year": 2022,
+  "link": "https://www.usb.org/document-library/usb-32-revision-11-june-2022",
+  "z_diff": "90 Ω ±10%",
+  "il": [
+   {
+    "variant": "host",
+    "il_nyq_dB": 6.5,
+    "grade": "C",
+    "note": "estimate: same host/cable/device split; verify against USB 3.2 §6.7 reference channel"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Rx/Tx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     2.5
+    ],
+    "note": ""
+   }
+  ],
+  "eye": [
+   {
+    "name": "TP1 far-end, ref CTLE",
+    "shape": "diamond",
+    "ew_ui": 0.34,
+    "eh_mv": 100,
+    "ber": "1e-12",
+    "ref_point": "TP1 + ref CTLE",
+    "grade": "A",
+    "note": "EH ≥ 100 mV; EW = 1 − TJ(0.66 UI)",
+    "vertices": [
+     [
+      -0.17,
+      0
+     ],
+     [
+      0,
+      50.0
+     ],
+     [
+      0.17,
+      0
+     ],
+     [
+      0,
+      -50.0
+     ],
+     [
+      -0.17,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Same rules as Gen2; mid-loss FR-4 acceptable"
+  ],
+  "sources": []
+ },
+ {
+  "family": "USB",
+  "key": "USB4_Gen4",
+  "name": "USB4 v2.0 Gen 4 (80 Gb/s, PAM3)",
+  "rate": "25.6 GBd / 40 Gb/s per lane",
+  "modulation": "PAM3 11b/7t + FEC",
+  "f_nyq_GHz": 12.8,
+  "spec": "USB4 v2.0 (2022, updates 2024–2025)",
+  "year": 2022,
+  "link": "https://www.usb.org/document-library/usb4r-specification-v20",
+  "z_diff": "85 Ω ±10%",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 29.0,
+    "grade": "B",
+    "note": "≈29 dB full channel incl. packages (IBIS Summit 2023); verify against USB4 v2 Electrical §3"
+   }
+  ],
+  "rl": [],
+  "eye": [
+   {
+    "name": "PAM3 Rx",
+    "shape": "pam4-diamond",
+    "ew_ui": null,
+    "eh_mv": null,
+    "ber": "TER",
+    "ref_point": "TP3'",
+    "grade": "C",
+    "note": "PAM3 mask — fill from Gen4 CTS",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "Low ESD/connector RL is critical (IRL is a normative test)",
+   "Low-loss material on host, traces to connector ≤ 2–3 inch or a retimer",
+   "Intra-pair skew ≤ 0.5 ps after compensation",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)"
+  ],
+  "sources": [
+   "https://www.ibis.org/summits/feb23/rao.pdf",
+   "https://graniteriverlabs.com/en-us/technical-blog/usb4-80-cio80"
+  ]
+ },
+ {
+  "family": "Ethernet",
+  "key": "10GBASE-KR",
+  "name": "10GBASE-KR backplane",
+  "rate": "10.3125 Gb/s",
+  "modulation": "NRZ",
+  "f_nyq_GHz": 5.15625,
+  "spec": "IEEE 802.3 Annex 69B (informative), Cl.72; base IEEE 802.3-2022, latest amendment 802.3dj-2026 (9 Dec 2026)",
+  "year": 2022,
+  "link": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+  "z_diff": "100 Ω ±10% (93 Ω in COM models)",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 25.0,
+    "grade": "C",
+    "note": "TP0–TP5 (bump-to-bump); compliance via COM/ERL, IL is a guide"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 22.5,
+    "grade": "C",
+    "note": "−10% margin"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Tx/Rx diff RL",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     7.734375
+    ],
+    "note": ""
+   }
+  ],
+  "eye": [],
+  "rules": [
+   "Compliance via COM (Channel Operating Margin) ≥ 3 dB and ERL — run the IEEE MATLAB COM script on S-parameters (thru + all NEXT/FEXT)",
+   "Impedance 100 Ω ±10% (for 100G/200G per lane target 92–95 Ω on board)",
+   "Minimise ICN/ILD: no resonances up to 1.5×fN",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": [
+   "https://grouper.ieee.org/groups/802/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+   "https://grouper.ieee.org/groups/802/3/ck/public/19_09/diminico_3ck_01_0919.pdf"
+  ]
+ },
+ {
+  "family": "Ethernet",
+  "key": "100GBASE-KR4",
+  "name": "100GBASE-KR4 backplane",
+  "rate": "25.78 Gb/s ×4",
+  "modulation": "NRZ RS-FEC",
+  "f_nyq_GHz": 12.89,
+  "spec": "IEEE 802.3bj Cl.93 + COM ≥ 3 dB, ERL; base IEEE 802.3-2022, latest amendment 802.3dj-2026 (9 Dec 2026)",
+  "year": 2014,
+  "link": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+  "z_diff": "100 Ω ±10% (93 Ω in COM models)",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 35.0,
+    "grade": "B",
+    "note": "TP0–TP5 (bump-to-bump); compliance via COM/ERL, IL is a guide"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 31.5,
+    "grade": "C",
+    "note": "−10% margin"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Tx/Rx diff RL",
+    "grade": "B",
+    "f_range": [
+     0.05,
+     19.0
+    ],
+    "note": ""
+   }
+  ],
+  "eye": [],
+  "rules": [
+   "Compliance via COM (Channel Operating Margin) ≥ 3 dB and ERL — run the IEEE MATLAB COM script on S-parameters (thru + all NEXT/FEXT)",
+   "Impedance 100 Ω ±10% (for 100G/200G per lane target 92–95 Ω on board)",
+   "Minimise ICN/ILD: no resonances up to 1.5×fN",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": [
+   "https://grouper.ieee.org/groups/802/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+   "https://grouper.ieee.org/groups/802/3/ck/public/19_09/diminico_3ck_01_0919.pdf"
+  ]
+ },
+ {
+  "family": "Ethernet",
+  "key": "50GBASE-KR",
+  "name": "50GBASE-KR backplane",
+  "rate": "26.56 GBd",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 13.28,
+  "spec": "IEEE 802.3cd Cl.137, COM ≥ 3 dB; base IEEE 802.3-2022, latest amendment 802.3dj-2026 (9 Dec 2026)",
+  "year": 2018,
+  "link": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+  "z_diff": "100 Ω ±10% (93 Ω in COM models)",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 30.0,
+    "grade": "B",
+    "note": "TP0–TP5 (bump-to-bump); compliance via COM/ERL, IL is a guide"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 27.0,
+    "grade": "C",
+    "note": "−10% margin"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Compliance via COM (Channel Operating Margin) ≥ 3 dB and ERL — run the IEEE MATLAB COM script on S-parameters (thru + all NEXT/FEXT)",
+   "Impedance 100 Ω ±10% (for 100G/200G per lane target 92–95 Ω on board)",
+   "Minimise ICN/ILD: no resonances up to 1.5×fN",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": [
+   "https://grouper.ieee.org/groups/802/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+   "https://grouper.ieee.org/groups/802/3/ck/public/19_09/diminico_3ck_01_0919.pdf"
+  ]
+ },
+ {
+  "family": "Ethernet",
+  "key": "100GBASE-KR1",
+  "name": "100GBASE-KR1 backplane",
+  "rate": "53.125 GBd",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 26.56,
+  "spec": "IEEE 802.3ck Cl.163, COM ≥ 3 dB, ERL; base IEEE 802.3-2022, latest amendment 802.3dj-2026 (9 Dec 2026)",
+  "year": 2022,
+  "link": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+  "z_diff": "100 Ω ±10% (93 Ω in COM models)",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 28.0,
+    "grade": "A",
+    "note": "TP0–TP5 (bump-to-bump); compliance via COM/ERL, IL is a guide"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 25.2,
+    "grade": "C",
+    "note": "−10% margin"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Compliance via COM (Channel Operating Margin) ≥ 3 dB and ERL — run the IEEE MATLAB COM script on S-parameters (thru + all NEXT/FEXT)",
+   "Impedance 100 Ω ±10% (for 100G/200G per lane target 92–95 Ω on board)",
+   "Minimise ICN/ILD: no resonances up to 1.5×fN",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": [
+   "https://grouper.ieee.org/groups/802/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+   "https://grouper.ieee.org/groups/802/3/ck/public/19_09/diminico_3ck_01_0919.pdf"
+  ]
+ },
+ {
+  "family": "Ethernet",
+  "key": "200GBASE-KR1",
+  "name": "200GBASE-KR1 backplane",
+  "rate": "106.25 GBd",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 53.125,
+  "spec": "IEEE 802.3dj (die-to-die), COM; base IEEE 802.3-2022, latest amendment 802.3dj-2026 (9 Dec 2026)",
+  "year": 2026,
+  "link": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+  "z_diff": "100 Ω ±10% (93 Ω in COM models)",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 40.0,
+    "grade": "A",
+    "note": "TP0–TP5 (bump-to-bump); compliance via COM/ERL, IL is a guide"
+   },
+   {
+    "variant": "channel_design_target",
+    "il_nyq_dB": 36.0,
+    "grade": "C",
+    "note": "−10% margin"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Compliance via COM (Channel Operating Margin) ≥ 3 dB and ERL — run the IEEE MATLAB COM script on S-parameters (thru + all NEXT/FEXT)",
+   "Impedance 100 Ω ±10% (for 100G/200G per lane target 92–95 Ω on board)",
+   "Minimise ICN/ILD: no resonances up to 1.5×fN",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": [
+   "https://grouper.ieee.org/groups/802/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+   "https://grouper.ieee.org/groups/802/3/ck/public/19_09/diminico_3ck_01_0919.pdf"
+  ]
+ },
+ {
+  "family": "Ethernet",
+  "key": "100GBASE-CR1",
+  "name": "100GBASE-CR1 / 400GBASE-CR4 (DAC, QSFP-DD/OSFP)",
+  "rate": "53.125 GBd",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 26.56,
+  "spec": "IEEE 802.3ck-2022 Cl.162",
+  "year": 2022,
+  "link": "https://standards.ieee.org/ieee/802.3ck/10014/",
+  "z_diff": "100 Ω",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 28.5,
+    "grade": "A",
+    "note": "= 2×(host 6.875 + MTF/connector 1.6) + 11.55"
+   },
+   {
+    "variant": "host",
+    "il_nyq_dB": 6.875,
+    "grade": "A",
+    "note": "host PCB: die → connector pad"
+   },
+   {
+    "variant": "cable_assembly_max",
+    "il_nyq_dB": 19.75,
+    "grade": "A",
+    "note": "cable assembly, max"
+   },
+   {
+    "variant": "cable_assembly_min",
+    "il_nyq_dB": 11.15,
+    "grade": "A",
+    "note": "cable assembly, min (lower bound!)"
+   },
+   {
+    "variant": "mcb_pcb",
+    "il_nyq_dB": 2.3,
+    "grade": "A",
+    "note": "Module Compliance Board PCB"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "COM ≥ 3 dB and ERL are normative",
+   "Host trace ≤ ~4–5 inch on M7/M8 to the connector",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)"
+  ],
+  "sources": [
+   "https://grouper.ieee.org/groups/802/3/ck/public/19_11/diminico_3ck_01_1119.pdf"
+  ]
+ },
+ {
+  "family": "Pluggable",
+  "key": "SFPplus_SFI",
+  "name": "SFP+ (SFI, 10G host-to-module)",
+  "rate": "10.3125 Gb/s",
+  "modulation": "NRZ",
+  "f_nyq_GHz": 5.156,
+  "spec": "SFF-8418 Rev 1.4 (2015) (formerly SFF-8431 4.1, 2009/2013)",
+  "year": 2015,
+  "link": "https://www.snia.org/technology-communities/sff/specifications",
+  "z_diff": "100 Ω ±10%",
+  "il": [
+   {
+    "variant": "host_pcb",
+    "il_nyq_dB": 3.5,
+    "grade": "B",
+    "note": "host PCB guide (analogous to 802.3ba nPPI: 5.3 dB incl. HCB 1.3 + connector 0.5)"
+   },
+   {
+    "variant": "host_incl_hcb",
+    "il_nyq_dB": 5.3,
+    "grade": "B",
+    "note": "host + HCB + connector (nPPI)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Host SDD22 at B",
+    "grade": "B",
+    "f_range": [
+     0.01,
+     11.1
+    ],
+    "note": ""
+   }
+  ],
+  "eye": [
+   {
+    "name": "Host Tx at B (SFI)",
+    "shape": "hexagon",
+    "ew_ui": 0.76,
+    "eh_mv": 190,
+    "ber": "1e-12",
+    "ref_point": "Point B (HCB)",
+    "grade": "B",
+    "note": "X1=0.12 UI, X2=0.33 UI, Y1=95 mV, Y2=350 mV — verify against SFF-8418 host Tx table",
+    "vertices": [
+     [
+      -0.38,
+      0
+     ],
+     [
+      -0.17,
+      95.0
+     ],
+     [
+      0.17,
+      95.0
+     ],
+     [
+      0.38,
+      0
+     ],
+     [
+      0.17,
+      -95.0
+     ],
+     [
+      -0.17,
+      -95.0
+     ],
+     [
+      -0.38,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Impedance 100 Ω ±10%",
+   "100 nF AC cap on module side (inside SFP+), host DC/AC per PHY",
+   "Separate TX and RX pairs; solid GND under the cage",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": []
+ },
+ {
+  "family": "Pluggable",
+  "key": "SFP28_QSFP28_C2M",
+  "name": "SFP28 / QSFP28 (25GAUI / CAUI-4 C2M)",
+  "rate": "25.78 Gb/s",
+  "modulation": "NRZ",
+  "f_nyq_GHz": 12.89,
+  "spec": "IEEE 802.3bm Annex 83E / 802.3by Annex 109B; OIF CEI-28G-VSR; SFF-8402/8665",
+  "year": 2015,
+  "link": "https://www.oiforum.com/technical-work/current-oif-implementation-agreements-ias/",
+  "z_diff": "100 Ω ±10%",
+  "il": [
+   {
+    "variant": "host_channel",
+    "il_nyq_dB": 10.0,
+    "grade": "B",
+    "note": "CEI-28G-VSR: ≈10 dB @14 GHz die → connector; verify 83E (host ≈ 7.4 dB PCB + HCB)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Host/module diff RL",
+    "grade": "B",
+    "f_range": [
+     0.01,
+     19.0
+    ],
+    "note": ""
+   }
+  ],
+  "eye": [
+   {
+    "name": "Host output (TP1a)",
+    "shape": "diamond",
+    "ew_ui": 0.46,
+    "eh_mv": 95,
+    "ber": "1e-15",
+    "ref_point": "TP1a, ref CTLE",
+    "grade": "B",
+    "note": "",
+    "vertices": [
+     [
+      -0.23,
+      0
+     ],
+     [
+      0,
+      47.5
+     ],
+     [
+      0.23,
+      0
+     ],
+     [
+      0,
+      -47.5
+     ],
+     [
+      -0.23,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Module output (TP4)",
+    "shape": "diamond",
+    "ew_ui": 0.57,
+    "eh_mv": 228,
+    "ber": "1e-15",
+    "ref_point": "TP4",
+    "grade": "B",
+    "note": "",
+    "vertices": [
+     [
+      -0.285,
+      0
+     ],
+     [
+      0,
+      114.0
+     ],
+     [
+      0.285,
+      0
+     ],
+     [
+      0,
+      -114.0
+     ],
+     [
+      -0.285,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Host traces ≤ 5–7 inch on Megtron 6",
+   "TX/RX pairs on different layers or with a GND via fence",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Antipads under AC caps and connector pads — cut-out in 1–2 adjacent layers, tune impedance in 3D (HFSS)"
+  ],
+  "sources": []
+ },
+ {
+  "family": "Pluggable",
+  "key": "QSFPDD_OSFP_112G_C2M",
+  "name": "QSFP-DD / OSFP 112G (100GAUI-1 C2M)",
+  "rate": "53.125 GBd",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 26.56,
+  "spec": "IEEE 802.3ck Annex 120G; OIF CEI-112G-VSR (CEI-5.0, 2022); QSFP-DD MSA / OSFP MSA",
+  "year": 2022,
+  "link": "https://www.qsfp-dd.com/specification/",
+  "z_diff": "100 Ω (target 92–95 Ω)",
+  "il": [
+   {
+    "variant": "host_channel",
+    "il_nyq_dB": 16.0,
+    "grade": "A",
+    "note": "CEI-112G-VSR ≈16 dB die → connector (incl. package)"
+   },
+   {
+    "variant": "host_design_target",
+    "il_nyq_dB": 14.4,
+    "grade": "C",
+    "note": "−10%"
+   }
+  ],
+  "rl": [],
+  "eye": [
+   {
+    "name": "Host output (TP1a) PAM4",
+    "shape": "pam4-diamond",
+    "ew_ui": null,
+    "eh_mv": 15,
+    "ber": "1e-6",
+    "ref_point": "TP1a, ref CTLE",
+    "grade": "C",
+    "note": "specified as EH + VEC ≤ 12 dB; verify 120G tables",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "M7N/M8, HVLP, back-drill ≤ 8 mil",
+   "Cage connector: 3D model in HFSS, ERL ≥ limit",
+   "Fly-over (near-chip) cable for reach > ~6 inch"
+  ],
+  "sources": []
+ },
+ {
+  "family": "Pluggable",
+  "key": "OSFP_224G_C2M",
+  "name": "OSFP / QSFP-DD 224G (200GAUI-1 C2M)",
+  "rate": "106.25 GBd",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 53.125,
+  "spec": "IEEE 802.3dj-2026; OIF CEI-224G-VSR (in progress)",
+  "year": 2026,
+  "link": "https://www.osfpmsa.org/specification.html",
+  "z_diff": "100 Ω (target 92–95 Ω)",
+  "il": [
+   {
+    "variant": "host_channel",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "fill from 802.3dj Annex 176 / CEI-224G-VSR"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Practically only CPC/near-package cable or CPO; PCB trace ≤ 1–2 inch",
+   "Df ≤ 0.0012 (M8/M9 class), HVLP4"
+  ],
+  "sources": []
+ },
+ {
+  "family": "OIF CEI",
+  "key": "CEI-56G-LR-PAM4",
+  "name": "CEI-56G-LR-PAM4",
+  "rate": "56 Gb/s",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 14.0,
+  "spec": "OIF CEI-4.0 (2017)",
+  "year": 2017,
+  "link": "https://www.oiforum.com/technical-work/current-oif-implementation-agreements-ias/",
+  "z_diff": "100 Ω",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 30.0,
+    "grade": "B",
+    "note": "die-to-die (incl. packages); compliance via COM"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Same as IEEE equivalent: COM, ERL, ICN"
+  ],
+  "sources": [
+   "https://oiforum.com/wp-content/uploads/OIF_CEI-112G-Linear_and_CEI-224G_Interop_Demo_ECOC2024.pdf"
+  ]
+ },
+ {
+  "family": "OIF CEI",
+  "key": "CEI-112G-LR-PAM4",
+  "name": "CEI-112G-LR-PAM4",
+  "rate": "112 Gb/s",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 26.56,
+  "spec": "OIF CEI-5.0 (2022)",
+  "year": 2022,
+  "link": "https://www.oiforum.com/technical-work/current-oif-implementation-agreements-ias/",
+  "z_diff": "100 Ω",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 28.0,
+    "grade": "B",
+    "note": "die-to-die (incl. packages); compliance via COM"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Same as IEEE equivalent: COM, ERL, ICN"
+  ],
+  "sources": [
+   "https://oiforum.com/wp-content/uploads/OIF_CEI-112G-Linear_and_CEI-224G_Interop_Demo_ECOC2024.pdf"
+  ]
+ },
+ {
+  "family": "OIF CEI",
+  "key": "CEI-112G-VSR-PAM4",
+  "name": "CEI-112G-VSR-PAM4",
+  "rate": "112 Gb/s",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 26.56,
+  "spec": "OIF CEI-5.0 (2022)",
+  "year": 2022,
+  "link": "https://www.oiforum.com/technical-work/current-oif-implementation-agreements-ias/",
+  "z_diff": "100 Ω",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 16.0,
+    "grade": "A",
+    "note": "die-to-die (incl. packages); compliance via COM"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Same as IEEE equivalent: COM, ERL, ICN"
+  ],
+  "sources": [
+   "https://oiforum.com/wp-content/uploads/OIF_CEI-112G-Linear_and_CEI-224G_Interop_Demo_ECOC2024.pdf"
+  ]
+ },
+ {
+  "family": "OIF CEI",
+  "key": "CEI-224G-LR-PAM4",
+  "name": "CEI-224G-LR-PAM4",
+  "rate": "224 Gb/s",
+  "modulation": "PAM4",
+  "f_nyq_GHz": 56.0,
+  "spec": "OIF CEI-6.0 (2026)",
+  "year": 2026,
+  "link": "https://www.oiforum.com/technical-work/current-oif-implementation-agreements-ias/",
+  "z_diff": "100 Ω",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 40.0,
+    "grade": "A",
+    "note": "die-to-die (incl. packages); compliance via COM"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Same as IEEE equivalent: COM, ERL, ICN"
+  ],
+  "sources": [
+   "https://oiforum.com/wp-content/uploads/OIF_CEI-112G-Linear_and_CEI-224G_Interop_Demo_ECOC2024.pdf"
+  ]
+ },
+ {
+  "family": "JESD204",
+  "key": "JESD204C",
+  "name": "JESD204C (Class C-S / C-M / C-R)",
+  "rate": "up to 32 Gb/s",
+  "modulation": "NRZ 64b/66b",
+  "f_nyq_GHz": 16.0,
+  "spec": "JESD204C (2017), C.01; current revision JESD204D (Dec 2023)",
+  "year": 2023,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd204c",
+  "z_diff": "100 Ω ±10%",
+  "il": [
+   {
+    "variant": "C-S",
+    "il_nyq_dB": 8.0,
+    "grade": "C",
+    "note": "short channel (estimate) — verify JESD204C PHY class table"
+   },
+   {
+    "variant": "C-M",
+    "il_nyq_dB": 20.0,
+    "grade": "C",
+    "note": "medium channel (estimate)"
+   },
+   {
+    "variant": "C-R",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "reflective channel — JCOM only"
+   }
+  ],
+  "rl": [],
+  "eye": [
+   {
+    "name": "Rx (JCOM)",
+    "shape": "diamond",
+    "ew_ui": null,
+    "eh_mv": null,
+    "ber": "1e-15",
+    "ref_point": "Rx",
+    "grade": "C",
+    "note": "compliance by JCOM ≥ 3 dB",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "Minimum ADC↔FPGA trace length, no connectors for C-S",
+   "SYSREF/DEVCLK: length-matched, jitter < 100 fs RMS",
+   "100 nF 0201 AC cap at the receiver",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)"
+  ],
+  "sources": []
+ },
+ {
+  "family": "JESD204",
+  "key": "JESD204B",
+  "name": "JESD204B (LV-OIF-11G-SR)",
+  "rate": "up to 12.5 Gb/s",
+  "modulation": "NRZ 8b/10b",
+  "f_nyq_GHz": 6.25,
+  "spec": "JESD204B.01 (2012)",
+  "year": 2012,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd-204b01",
+  "z_diff": "100 Ω ±20%",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 10.0,
+    "grade": "C",
+    "note": "SR estimate; verify against OIF-CEI-02 SR channel"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Tx/Rx mask per LV-OIF-11G-SR; above 11.1 Gb/s the UI is normalised to 11.1 Gb/s (spec quirk)"
+  ],
+  "sources": [
+   "https://www.analog.com/en/resources/technical-articles/new-faster-jesd204b-standard-for-high-speed-data-converters-comes-with-verification-challenges.html"
+  ]
+ },
+ {
+  "family": "DDR",
+  "key": "DDR4-2400",
+  "name": "DDR4-2400 DQ write",
+  "rate": "2400 MT/s",
+  "modulation": "SE, POD12",
+  "f_nyq_GHz": 1.2,
+  "spec": "JESD79-4D (2021)",
+  "year": 2021,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd79-4a",
+  "z_diff": "SE 40–50 Ω, CK/DQS diff 80–100 Ω",
+  "il": [],
+  "rl": [],
+  "eye": [
+   {
+    "name": "DRAM Rx mask (VdIVW × TdIVW)",
+    "shape": "rectangle",
+    "ew_ui": 0.2,
+    "eh_mv": 136,
+    "ber": "1e-16 (extrapolated)",
+    "ref_point": "DRAM ball, Vref-centred",
+    "grade": "B",
+    "note": "",
+    "vertices": [
+     [
+      -0.1,
+      -68.0
+     ],
+     [
+      -0.1,
+      68.0
+     ],
+     [
+      0.1,
+      68.0
+     ],
+     [
+      0.1,
+      -68.0
+     ],
+     [
+      -0.1,
+      -68.0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "DQ↔DQS within byte lane: ±5 ps (≈ ±25 mil)",
+   "Whole byte lane on one layer, one reference plane",
+   "CA/CMD fly-by, VTT 39 Ω",
+   "DQ↔DQ spacing ≥ 2W, between byte lanes ≥ 3W",
+   "Verification: IBIS + SI (HyperLynx DDRx / Sigrity SystemSI / SIwave)"
+  ],
+  "sources": []
+ },
+ {
+  "family": "DDR",
+  "key": "DDR4-2666",
+  "name": "DDR4-2666 DQ write",
+  "rate": "2666 MT/s",
+  "modulation": "SE, POD12",
+  "f_nyq_GHz": 1.333,
+  "spec": "JESD79-4D (2021)",
+  "year": 2021,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd79-4a",
+  "z_diff": "SE 40–50 Ω, CK/DQS diff 80–100 Ω",
+  "il": [],
+  "rl": [],
+  "eye": [
+   {
+    "name": "DRAM Rx mask (VdIVW × TdIVW)",
+    "shape": "rectangle",
+    "ew_ui": 0.22,
+    "eh_mv": 130,
+    "ber": "1e-16 (extrapolated)",
+    "ref_point": "DRAM ball, Vref-centred",
+    "grade": "B",
+    "note": "",
+    "vertices": [
+     [
+      -0.11,
+      -65.0
+     ],
+     [
+      -0.11,
+      65.0
+     ],
+     [
+      0.11,
+      65.0
+     ],
+     [
+      0.11,
+      -65.0
+     ],
+     [
+      -0.11,
+      -65.0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "DQ↔DQS within byte lane: ±5 ps (≈ ±25 mil)",
+   "Whole byte lane on one layer, one reference plane",
+   "CA/CMD fly-by, VTT 39 Ω",
+   "DQ↔DQ spacing ≥ 2W, between byte lanes ≥ 3W",
+   "Verification: IBIS + SI (HyperLynx DDRx / Sigrity SystemSI / SIwave)"
+  ],
+  "sources": []
+ },
+ {
+  "family": "DDR",
+  "key": "DDR4-3200",
+  "name": "DDR4-3200 DQ write",
+  "rate": "3200 MT/s",
+  "modulation": "SE, POD12",
+  "f_nyq_GHz": 1.6,
+  "spec": "JESD79-4D (2021)",
+  "year": 2021,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd79-4a",
+  "z_diff": "SE 40–50 Ω, CK/DQS diff 80–100 Ω",
+  "il": [],
+  "rl": [],
+  "eye": [
+   {
+    "name": "DRAM Rx mask (VdIVW × TdIVW)",
+    "shape": "rectangle",
+    "ew_ui": 0.23,
+    "eh_mv": 130,
+    "ber": "1e-16 (extrapolated)",
+    "ref_point": "DRAM ball, Vref-centred",
+    "grade": "B",
+    "note": "",
+    "vertices": [
+     [
+      -0.115,
+      -65.0
+     ],
+     [
+      -0.115,
+      65.0
+     ],
+     [
+      0.115,
+      65.0
+     ],
+     [
+      0.115,
+      -65.0
+     ],
+     [
+      -0.115,
+      -65.0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "DQ↔DQS within byte lane: ±5 ps (≈ ±25 mil)",
+   "Whole byte lane on one layer, one reference plane",
+   "CA/CMD fly-by, VTT 39 Ω",
+   "DQ↔DQ spacing ≥ 2W, between byte lanes ≥ 3W",
+   "Verification: IBIS + SI (HyperLynx DDRx / Sigrity SystemSI / SIwave)"
+  ],
+  "sources": []
+ },
+ {
+  "family": "DDR",
+  "key": "DDR5",
+  "name": "DDR5-4800…8800 DQ",
+  "rate": "4800–8800 MT/s",
+  "modulation": "SE POD11, 4-tap DFE in DRAM",
+  "f_nyq_GHz": 4.4,
+  "spec": "JESD79-5C (Apr 2024, up to 8800 MT/s)",
+  "year": 2024,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd79-5c",
+  "z_diff": "SE 40–48 Ω",
+  "il": [
+   {
+    "variant": "channel_guideline",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "DDR5 defines no IL mask; target: IL @ fN ≤ ~4–6 dB, RL ≥ 10 dB up to fN (practice)"
+   }
+  ],
+  "rl": [],
+  "eye": [
+   {
+    "name": "DRAM Rx stressed eye (after DFE)",
+    "shape": "rectangle",
+    "ew_ui": null,
+    "eh_mv": null,
+    "ber": "1e-16",
+    "ref_point": "DFE summer output",
+    "grade": "C",
+    "note": "EH/EW per speed bin — from JESD79-5C §8.10; evaluate IBIS-AMI statistical eye",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "IBIS-AMI analysis required (DFE + DQS clock-tree delay)",
+   "DQ↔DQS ±3 ps, length-matched per byte lane",
+   "DIMM connector via stubs — back-drill at ≥ 6400 MT/s",
+   "PDN: VDDQ ripple drives jitter — target Z(f) per vendor guide"
+  ],
+  "sources": [
+   "https://ibis.org/summits/feb23/leslie.pdf"
+  ]
+ },
+ {
+  "family": "DDR",
+  "key": "LPDDR4-3200",
+  "name": "LPDDR4-3200",
+  "rate": "3200 MT/s",
+  "modulation": "SE LVSTL",
+  "f_nyq_GHz": 1.6,
+  "spec": "JESD209-4D",
+  "year": 2021,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd209-4d",
+  "z_diff": "SE 40 Ω",
+  "il": [],
+  "rl": [],
+  "eye": [
+   {
+    "name": "Write (DRAM)",
+    "shape": "rectangle",
+    "ew_ui": 0.25,
+    "eh_mv": 140,
+    "ber": "—",
+    "ref_point": "DRAM ball",
+    "grade": "A",
+    "note": "",
+    "vertices": [
+     [
+      -0.125,
+      -70.0
+     ],
+     [
+      -0.125,
+      70.0
+     ],
+     [
+      0.125,
+      70.0
+     ],
+     [
+      0.125,
+      -70.0
+     ],
+     [
+      -0.125,
+      -70.0
+     ]
+    ]
+   },
+   {
+    "name": "Read (SoC die, TI)",
+    "shape": "diamond",
+    "ew_ui": 0.66,
+    "eh_mv": 120,
+    "ber": "—",
+    "ref_point": "SoC die",
+    "grade": "A",
+    "note": "",
+    "vertices": [
+     [
+      -0.33,
+      0
+     ],
+     [
+      0,
+      60.0
+     ],
+     [
+      0.33,
+      0
+     ],
+     [
+      0,
+      -60.0
+     ],
+     [
+      -0.33,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "Point-to-point, no board termination (ODT)",
+   "DQ↔DQS ±2 ps"
+  ],
+  "sources": [
+   "https://www.ti.com/lit/an/spracn9f/spracn9f.pdf"
+  ]
+ },
+ {
+  "family": "DDR",
+  "key": "LPDDR5X_6",
+  "name": "LPDDR5X / LPDDR6",
+  "rate": "up to 10 667 / 14 400 MT/s",
+  "modulation": "SE",
+  "f_nyq_GHz": 7.2,
+  "spec": "JESD209-5C (LPDDR5X); JESD209-6 (July 2025)",
+  "year": 2025,
+  "link": "https://www.jedec.org/standards-documents/docs/jesd209-6",
+  "z_diff": "SE 40 Ω",
+  "il": [],
+  "rl": [],
+  "eye": [
+   {
+    "name": "DRAM Rx",
+    "shape": "rectangle",
+    "ew_ui": null,
+    "eh_mv": null,
+    "ber": "—",
+    "ref_point": "DRAM",
+    "grade": "C",
+    "note": "from the JEDEC spec",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "PoP / very short traces only, IBIS-AMI with DFE/FFE"
+  ],
+  "sources": []
+ },
+ {
+  "family": "Storage",
+  "key": "SATA3",
+  "name": "SATA 6 Gb/s (Gen3)",
+  "rate": "6 Gb/s",
+  "modulation": "NRZ 8b/10b",
+  "f_nyq_GHz": 3.0,
+  "spec": "SATA 3.5a (2021)",
+  "year": 2021,
+  "link": "https://sata-io.org/developers/purchase-specification",
+  "z_diff": "100 Ω ±15%",
+  "il": [
+   {
+    "variant": "host_channel",
+    "il_nyq_dB": 6.0,
+    "grade": "C",
+    "note": "host PCB guide @3 GHz; verify SATA §7 (Gen3i)"
+   }
+  ],
+  "rl": [
+   {
+    "name": "Rx/Tx diff RL (template)",
+    "grade": "B",
+    "f_range": [
+     0.15,
+     5.0
+    ],
+    "note": ""
+   }
+  ],
+  "eye": [
+   {
+    "name": "Rx Gen3i",
+    "shape": "diamond",
+    "ew_ui": 0.4,
+    "eh_mv": 240,
+    "ber": "1e-12",
+    "ref_point": "Rx connector",
+    "grade": "B",
+    "note": "Vdiff ≥ 240 mVppd, TJ ≤ 0.60 UI",
+    "vertices": [
+     [
+      -0.2,
+      0
+     ],
+     [
+      0,
+      120.0
+     ],
+     [
+      0.2,
+      0
+     ],
+     [
+      0,
+      -120.0
+     ],
+     [
+      -0.2,
+      0
+     ]
+    ]
+   }
+  ],
+  "rules": [
+   "10 nF AC cap (inside device/host per spec)",
+   "Length ≤ ~6–8 inch FR-4 without redriver"
+  ],
+  "sources": []
+ },
+ {
+  "family": "Storage",
+  "key": "SAS4",
+  "name": "SAS-4 24G (22.5 Gb/s)",
+  "rate": "22.5 Gb/s",
+  "modulation": "NRZ 128b/150b",
+  "f_nyq_GHz": 11.25,
+  "spec": "INCITS SAS-4 / SPL-4 (2017–2018)",
+  "year": 2018,
+  "link": "https://www.incits.org/",
+  "z_diff": "100 Ω",
+  "il": [
+   {
+    "variant": "channel",
+    "il_nyq_dB": 30.0,
+    "grade": "C",
+    "note": "estimate ≈30 dB @11.25 GHz; compliance via SAS-4 COM-like method"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)",
+   "Fiber weave: 2116/1078/1067 spread glass or 10–15° trace rotation"
+  ],
+  "sources": []
+ },
+ {
+  "family": "Video",
+  "key": "HDMI2.1_FRL",
+  "name": "HDMI 2.1 FRL / HDMI 2.2 FRL2",
+  "rate": "12 Gb/s/lane (2.1); up to 24 Gb/s/lane (2.2, 96 Gb/s)",
+  "modulation": "NRZ 16b/18b",
+  "f_nyq_GHz": 6.0,
+  "spec": "HDMI 2.2 (June 2025); HDMI 2.1b",
+  "year": 2025,
+  "link": "https://www.hdmi.org/spec/hdmi2_2",
+  "z_diff": "100 Ω ±10%",
+  "il": [
+   {
+    "variant": "source_board",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "source board IL is defined via CTS test channels — fill from HDMI 2.1 CTS"
+   }
+  ],
+  "rl": [],
+  "eye": [
+   {
+    "name": "Source TP2 (FRL 12G)",
+    "shape": "hexagon",
+    "ew_ui": null,
+    "eh_mv": null,
+    "ber": "1e-9…1e-12",
+    "ref_point": "TP2 after ref. cable + CTLE",
+    "grade": "C",
+    "note": "fill from CTS",
+    "vertices": []
+   }
+  ],
+  "rules": [
+   "100 Ω ±10%, TMDS/FRL: ESD ≤ 0.3 pF, redriver/retimer at the connector",
+   "Antipad compensation under the Type-A connector",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)"
+  ],
+  "sources": [
+   "https://hdmi.org/download/pressFileId/153"
+  ]
+ },
+ {
+  "family": "Video",
+  "key": "DP2.1_UHBR20",
+  "name": "DisplayPort 2.1b UHBR10/13.5/20",
+  "rate": "10/13.5/20 Gb/s/lane",
+  "modulation": "NRZ 128b/132b",
+  "f_nyq_GHz": 10.0,
+  "spec": "DisplayPort 2.1b (2025)",
+  "year": 2025,
+  "link": "https://vesa.org/displayport-developer/",
+  "z_diff": "100 Ω ±10%",
+  "il": [
+   {
+    "variant": "source_board",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "fill from DP 2.1 PHY CTS (TP2/TP3 channels)"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "PHY aligned with USB4 — USB4 Gen3 (20G NRZ) rules apply",
+   "75–200 nF AC cap at the source",
+   "Via stub: back-drill to ≤ 10 mil (≥ 25 Gbps), ≤ 15–20 mil (10–16 Gbps)"
+  ],
+  "sources": [
+   "https://vesa.org/wp-content/uploads/2025/06/VESA-SF-Workshop_May-2025.pdf"
+  ]
+ },
+ {
+  "family": "MIPI",
+  "key": "MIPI_DPHY",
+  "name": "MIPI D-PHY v3.6",
+  "rate": "up to 9 Gb/s (standard), 11 Gb/s (short)",
+  "modulation": "NRZ, DC-coupled SLVS",
+  "f_nyq_GHz": 4.5,
+  "spec": "D-PHY v3.6 (Sept 2025)",
+  "year": 2025,
+  "link": "https://www.mipi.org/specifications/d-phy",
+  "z_diff": "100 Ω ±10% diff, 50 Ω SE",
+  "il": [
+   {
+    "variant": "standard_channel",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "channel IL/RL mask is in the member spec — fill in"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Clock lane ↔ data lanes length ±5 ps",
+   "Lane-to-lane skew ≤ 0.1–0.15 UI",
+   "DC-coupled: no AC caps"
+  ],
+  "sources": [
+   "https://www.mipi.org/specifications/d-phy"
+  ]
+ },
+ {
+  "family": "MIPI",
+  "key": "MIPI_CPHY",
+  "name": "MIPI C-PHY v3.0",
+  "rate": "up to 7 Gsps short / 5 Gsps standard (18-wirestate)",
+  "modulation": "3-phase",
+  "f_nyq_GHz": 2.5,
+  "spec": "C-PHY v3.0 (1Q 2025)",
+  "year": 2025,
+  "link": "https://www.mipi.org/specifications/c-phy",
+  "z_diff": "50 Ω SE (trio)",
+  "il": [
+   {
+    "variant": "standard_channel",
+    "il_nyq_dB": null,
+    "grade": "C",
+    "note": "fill from C-PHY v3.0 (members)"
+   }
+  ],
+  "rl": [],
+  "eye": [],
+  "rules": [
+   "Trio A/B/C: equal length ±1 ps, symmetric coupling (equal spacing)",
+   "No via stubs, same reference plane"
+  ],
+  "sources": [
+   "https://www.mipi.org/hubfs/Specification-Feature-Tables/MIPI-C-PHY-v3.0-Version-History-Table.pdf"
+  ]
+ }
+]
