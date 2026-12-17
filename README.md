@@ -1,4 +1,4 @@
-# HS-Masks — IL / RL / Eye-Diagram Masks for High-Speed Interfaces
+# highspeedinterfaces (hf-masks) — IL / RL / Eye-Diagram Masks for High-Speed Interfaces
 
 A compact, scriptable database of **insertion-loss (IL), return-loss (RL) and eye-diagram masks** for 36 high-speed interface configurations, with PCB design rules, spec revisions and links. It includes tools for checking Touchstone files against a mask and for drawing limit lines in **Ansys AEDT (HFSS / HFSS 3D Layout / SIwave / Circuit)**.
 
